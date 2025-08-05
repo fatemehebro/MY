@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title> My CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f2f2f2, #e0f7fa);
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #00bcd4;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-radius: 0 0 2rem 2rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      background-color: #ffffff;
+      padding: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #00bcd4;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #0097a7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      color: #00796b;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #00bcd4;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: #00bcd4;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      margin: 0.3rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background-color: #00796b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      border-radius: 2rem 2rem 0 0;
+    }
+
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(#a5d6f9 70%, #4caf50 30%);
+      overflow: hidden;
+      border-bottom: 5px solid #888;
+    }
+
+    #road {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100px;
+      background: repeating-linear-gradient(90deg, #444, #444 40px, #fff 40px, #fff 50px);
+    }
+
+    #car {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      width: 300px;
+      transform: translateX(-50%);
+      transition: left 0.1s ease;
+      z-index: 10;
+    }
+
+    .moving {
+      animation: shake 0.1s ease infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-2px); }
+      100% { transform: translateX(-50%) translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      #stage {
+        height: 220px;
+      }
+      #car {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My resume</h1>
+    <p>🌳✨ You are that resilient tree whose roots are
+         nourished by perseverance and whose branches blossom with skill. 
+         Every drop of knowledge is a fertilizer that takes you one step closer to
+         the sun of success—so stand tall, fight hard, and charge towards the light! 🌞</p>
+  </header>
+
+  <nav>
+    <a href="#about">About me</a>
+    <a href="#skills">My skills</a>
+    <a href="#Resume summary">Resume summary</a>
+  </nav>
+
+  <div id="stage">
+    <img id="car" src="car.png" alt="car">
+    <div id="road"></div>
+  </div>
+
+  <div class="container">
+    <section id="about">
+      <h2>About me</h2>
+      <p>Fatemeh Ebrahimi, 18 years old, from Iran,
+         I am very interested in website design, software,
+         and programming. You can contact me by Missyfwtmh@gmail.com</p>
+
+    <section id="skills">
+      <h2>My skills</h2>
+      <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>WordPress</span>
+      </div>
+    </section>
+
+    <section id="Resume summary">
+      <h2>Resume summary</h2>
+      <p>Proficiency in programming languages 
+        (php, css, ++c, html, java, #c), working in databases
+         and network security,and familiarity with system software and hardware.
+      <br>Iam interested in learning new
+ technologies and solving complex problems
+. I had projects in the PrestaShop environment.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>Thank you for visiting this website,
+       please share your comments and suggestions with me.
+Wishing you all the best in your future growth, learning and success.</p>
+  </footer>
+
+  <script>
+    const car = document.getElementById('car');
+    let pos = 50;
+    let moving;
+
+    const updateCarPosition = () => {
+      car.style.left = pos + '%';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') {
+        pos = Math.max(0, pos - 5);
+        updateCarPosition();
+      }
+      if (e.key === 'ArrowRight') {
+        pos = Math.min(100, pos + 5);
+        updateCarPosition();
+      }
+      car.classList.add('moving');
+      clearTimeout(moving);
+      moving = setTimeout(() => {
+        car.classList.remove('moving');
+      }, 500);
+    });
+
+    document.getElementById('stage').addEventListener('touchstart', e => {
+      const x = e.touches[0].clientX;
+      pos = (x / window.innerWidth) * 100;
+      updateCarPosition();
+    });
+  </script>
+</body>
+</html>
